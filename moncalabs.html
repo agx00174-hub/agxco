@@ -8,12 +8,13 @@
   <title>MONCALABS · agxmedia.co</title>
   <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="theme.js?v=7"></script>
-  <link rel="stylesheet" href="style.css?v=f3b5df8b">
+  <link rel="stylesheet" href="style.css?v=efca3843">
   <script src="type.js?v=9" defer></script>
-  <script src="sound.js?v=9" defer></script>
-  <script src="scroll.js?v=9" defer></script>
+  <script src="sound.js?v=e2f2e8e4" defer></script>
+  <script src="scroll.js?v=c6ff11d0" defer></script>
   <script src="portfolio.js?v=5" defer></script>
-  <script src="navigation.js?v=11" defer></script>
+  <script src="motion.js?v=5d6e9827" defer></script>
+  <script src="navigation.js?v=2bd8567a" defer></script>
 </head>
 <body id="top" class="case">
   <a class="skip" href="#main">skip to content</a>
@@ -28,7 +29,7 @@
       </button>
     </div>
   </header>
-  <noscript><nav class="pad" aria-label="navigation"><a href="index.html">home</a><a href="index.html#work">work</a><a href="index.html#studio">studio</a><a href="services.html">services</a><a href="about.html">about us</a><a href="contact.html">let’s talk</a></nav></noscript>
+  <noscript><nav class="pad" aria-label="navigation"><a href="index.html">home</a><a href="index.html#work">work</a><a href="services.html">services</a><a href="about.html">about us</a><a href="contact.html">let’s talk</a></nav></noscript>
   <a class="contact-dial" href="contact.html" aria-label="let’s talk — contact the studio">
     <img src="assets/talk-ring.svg" alt="" width="100" height="100">
     <span aria-hidden="true">↗</span>
@@ -48,19 +49,38 @@
         <figure><button class="zoom" data-full="assets/monca-vials.webp" aria-label="Enlarge colour and material study"><img src="assets/monca-vials.webp" alt="colour and material study" loading="lazy"><span aria-hidden="true">⤢</span></button><figcaption>colour and material study</figcaption></figure>
         <figure><button class="zoom" data-full="assets/monca-open.webp" aria-label="Enlarge opening the pack"><img src="assets/monca-open.webp" alt="opening the pack" loading="lazy"><span aria-hidden="true">⤢</span></button><figcaption>opening the pack</figcaption></figure>
       </div>
-      <div class="book"><img src="assets/monca-logo.webp" alt="MONCALABS wordmark" loading="lazy"><div><h2>the brand book</h2><p>Wordmark construction, colour, typography and applications across print and social.</p><a href="assets/moncalabs-brand-book.pdf" target="_blank" rel="noopener">open brand book ↗</a></div></div>
+      <div class="book" id="brand-book"><img src="assets/monca-logo.webp" alt="MONCALABS wordmark" loading="lazy"><div><h2>the brand book</h2><p>Wordmark construction, colour, typography and applications across print and social.</p><a href="brand-book.html">open brand book →</a></div></div>
     </section>
-    <a class="next-case pad" href="fourth-place.html"><span class="label">next project</span><strong>fourth place ↗</strong></a>
+    <a class="next-case pad" href="fourth-place.html"><span class="label">next project</span><strong>fourth place ↗</strong><img src="assets/open-mic-640w.webp" loading="lazy" alt=""></a>
   </main>
   <div class="closing-contact">
     <a class="talk-link ink-link" href="contact.html">let’s talk <span aria-hidden="true">↗</span></a>
   </div>
   <footer id="contact" class="footer">
-    <div class="contact-grid">
-      <p>pune, maharashtra, india<br><a href="about.html">about us ↗</a></p>
-      <p><a href="mailto:agx0084@gmail.com">agx0084@gmail.com</a><br><a href="https://www.instagram.com/agxmedia.co/">instagram ↗</a></p>
+    <div class="footer-stage">
+      <div class="footer-directory">
+        <p class="footer-statement">we build<br><em>brands.</em></p>
+        <div class="footer-column"><h2>contact</h2>
+          <a href="mailto:agx0084@gmail.com">agx0084@gmail.com</a>
+          <a href="https://www.instagram.com/agxmedia.co/">instagram ↗</a>
+          <p>pune, india, asia</p>
+        </div>
+        <nav class="footer-column" aria-label="footer navigation"><h2>sitemap</h2>
+          <a href="index.html">home</a><a href="index.html#work">selected work</a>
+          <a href="about.html">about us</a><a href="services.html">services</a><a href="contact.html">let’s talk</a>
+        </nav>
+        <nav class="footer-column" aria-label="service directory"><h2>services</h2>
+          <a href="services.html#branding">branding</a><a href="services.html#marketing">marketing</a>
+          <a href="services.html#production">content production</a><a href="services.html#web">web development</a>
+        </nav>
+      </div>
+      <div class="footer-imprint">
+        <a class="wordmark" href="index.html" aria-label="agxmedia.co home"><b>agx</b>media.co</a>
+        <div class="colophon"><span class="label">independent creative studio</span>
+          <div class="footer-tools"><button type="button" class="sound-toggle" aria-label="interaction sounds" aria-pressed="false" hidden><i aria-hidden="true"></i><span>sound off</span></button><a href="#top" data-back-top>back to top ↑</a></div>
+        </div>
+      </div>
     </div>
-    <div class="colophon"><div class="footer-signature"><span class="wordmark"><b>agx</b>media.co</span><span class="label">independent creative studio</span></div><div class="footer-tools"><button type="button" class="sound-toggle" aria-label="interaction sounds" aria-pressed="false" hidden><i aria-hidden="true"></i><span>sound off</span></button><a href="#top" data-back-top>back to top ↑</a></div></div>
   </footer>
   <dialog class="lightbox" aria-label="enlarged artwork"><form method="dialog"><span class="dlgcaption"></span><button autofocus>close ×</button></form><img alt=""></dialog>
 </body>

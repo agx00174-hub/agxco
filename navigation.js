@@ -7,7 +7,6 @@
   const links = [
     ['home', home || '#top'],
     ['work', home + '#work'],
-    ['studio', home + '#studio'],
     ['services', 'services.html'],
     ['about us', 'about.html'],
     ['let’s talk', 'contact.html']
@@ -57,10 +56,8 @@
   function openMenu() {
     if (menu.open) return;
     const work = document.querySelector('#work');
-    const studio = document.querySelector('#studio');
     let current = location.pathname.split('/').pop();
-    if (studio) current = studio.getBoundingClientRect().top < innerHeight / 2 ? '#studio'
-      : work.getBoundingClientRect().top < innerHeight / 2 ? '#work' : '#top';
+    if (work) current = work.getBoundingClientRect().top < innerHeight / 2 && work.getBoundingClientRect().bottom > innerHeight / 2 ? '#work' : '#top';
     else if (!links.some(([, url]) => url === current)) current = home + '#work';
     menu.querySelectorAll('.menu-row a').forEach((a, i) => {
       if (links[i][1] === current) a.setAttribute('aria-current', 'location');

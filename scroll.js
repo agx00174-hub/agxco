@@ -3,9 +3,9 @@
   const previews = [...document.querySelectorAll('.entry-print, .case-cover, .films video')];
   // A work card shares one progress value between its photograph and its title.
   const surfaces = previews.map(preview => preview.closest('.entry') || preview);
+  const entries = document.querySelector('.work-index .entries');
   const motionPreference = matchMedia('(prefers-reduced-motion: no-preference)');
   let pendingFrame = 0;
-  let scrolled = false;
   let currentProject = -1;
 
   function updateScrollEffects() {
@@ -13,36 +13,44 @@
     const viewport = document.documentElement.clientHeight;
     // Read the geometry together before writing styles.
     const bounds = previews.map(preview => preview.getBoundingClientRect());
-    ring.style.transform = 'rotate(' + (window.scrollY * .13) + 'deg)';
-    let project = -1;
+    if (entries) {
+      const line = viewport * .62;
+      let project = -1;
+      if (entries.getBoundingClientRect().bottom > line) {
+        // Sticky cards overlap. The last cover to cross this line is the visible one.
+        // A small dead band keeps a trackpad settling on the boundary from re-ticking.
+        bounds.forEach((rect, index) => {
+          if (rect.top <= line + (index === currentProject ? 8 : 0)) project = index;
+        });
+      }
+      if (project !== currentProject) {
+        currentProject = project;
+        document.dispatchEvent(new CustomEvent('agx:project-change', { detail: surfaces[project]?.getAttribute('href') || null }));
+      }
+    }
+    if (motionPreference.matches) ring.style.transform = 'rotate(' + (window.scrollY * .13) + 'deg)';
     surfaces.forEach((surface, i) => {
+      if (!motionPreference.matches) return;
       // Develop the colour from the lower edge to just above the viewport centre.
       const progress = Math.min(1, Math.max(0, (.94 - bounds[i].top / viewport) / .56));
       const smooth = progress * progress * (3 - 2 * progress);
       const gray = (1 - smooth).toFixed(3);
       if (surface.style.getPropertyValue('--gray') !== gray) surface.style.setProperty('--gray', gray);
-      if (surface !== previews[i] && bounds[i].top <= viewport * .62 && bounds[i].bottom > viewport * .26) project = i;
     });
-    if (scrolled && project !== -1 && project !== currentProject) document.dispatchEvent(new Event('agx:project-change'));
-    currentProject = project;
-    scrolled = false;
   }
 
   function queueUpdate() {
-    if (motionPreference.matches && !pendingFrame) pendingFrame = requestAnimationFrame(updateScrollEffects);
+    if ((motionPreference.matches || entries) && !pendingFrame) pendingFrame = requestAnimationFrame(updateScrollEffects);
   }
 
   function configureMotion() {
     cancelAnimationFrame(pendingFrame);
     pendingFrame = 0;
-    if (motionPreference.matches) {
-      updateScrollEffects();
-    } else {
-      scrolled = false;
-      currentProject = -1;
+    if (!motionPreference.matches) {
       ring.style.removeProperty('transform');
       surfaces.forEach(surface => surface.style.removeProperty('--gray'));
     }
+    updateScrollEffects();
   }
 
   function followOldContactLink() {
@@ -52,10 +60,7 @@
   window.addEventListener('hashchange', followOldContactLink);
   configureMotion();
   motionPreference.addEventListener('change', configureMotion);
-  window.addEventListener('scroll', () => {
-    scrolled = motionPreference.matches;
-    queueUpdate();
-  }, { passive: true });
+  window.addEventListener('scroll', queueUpdate, { passive: true });
   window.addEventListener('resize', queueUpdate);
   window.addEventListener('pageshow', queueUpdate);
   window.addEventListener('load', queueUpdate);

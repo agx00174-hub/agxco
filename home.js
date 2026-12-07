@@ -98,3 +98,32 @@ window.addEventListener('pageshow', measureScenes);
 if ('ResizeObserver' in window) {
   new ResizeObserver(measureScenes).observe(document.querySelector('#work'));
 }
+
+// Each third of the cover selects a different detail from the case.
+const canScrub = matchMedia('(hover: hover) and (pointer: fine)');
+for (const print of document.querySelectorAll('.entry-print[data-details]')) {
+  const details = print.dataset.details.split('|');
+  const slide = document.createElement('span');
+  const caption = document.createElement('small');
+  const counter = document.createElement('b');
+  slide.className = 'case-slide';
+  slide.setAttribute('aria-hidden', 'true');
+  slide.append(caption, counter);
+  print.append(slide);
+  let selected = -1;
+  function selectDetail(index) {
+    if (index === selected) return;
+    selected = index;
+    slide.style.setProperty('--frame', index);
+    caption.textContent = details[index];
+    counter.textContent = String(index + 1).padStart(2, '0');
+  }
+  selectDetail(0);
+  print.addEventListener('pointermove', event => {
+    if (!canScrub.matches || event.pointerType === 'touch') return;
+    const rect = print.getBoundingClientRect();
+    const position = (event.clientX - rect.left) / rect.width;
+    selectDetail(Math.max(0, Math.min(details.length - 1, Math.floor(position * details.length))));
+  });
+  print.addEventListener('pointerleave', () => selectDetail(0));
+}
